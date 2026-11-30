@@ -1,0 +1,9 @@
+**/bin
+**/obj
+**/node_modules
+frontend
+.vscode
+.git
+*.zip
+backend/SmartInsurance.Api/App_Data
+backend/SmartInsurance.Api/appsettings.Local.json
