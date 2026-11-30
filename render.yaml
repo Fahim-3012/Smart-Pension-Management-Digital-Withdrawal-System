@@ -41,7 +41,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://smart-insurance-api.onrender.com/api
+        value: https://smart-insurance-api-8bp8.onrender.com/api
     routes:
       - type: rewrite
         source: /*
