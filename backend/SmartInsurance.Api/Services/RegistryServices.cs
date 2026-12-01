@@ -292,7 +292,7 @@ public class PensionLoginService(AppDbContext db, IMemoryCache cache, IConfigura
         cache.Set("pension-otp:" + requestId, new PendingOtp { RecordId = r.Id, Hash = HashCode(requestId, code), ExpiresAt = expires },
             TimeSpan.FromMinutes(ValidMinutes));
 
-        await SendSmsAsync(r.Phone, $"Smart Insurance: your sign-in code is {code}. It is valid for {ValidMinutes} minutes. Never share it.");
+        await SendSmsAsync(r.Phone, $"Smart Pension: your sign-in code is {code}. It is valid for {ValidMinutes} minutes. Never share it.");
         audit.Log("Auth.OtpSent", nameof(PensionRecord), r.Id.ToString(), $"{r.PensionId} → {MaskPhone(r.Phone)}");
         await db.SaveChangesAsync();
 
@@ -365,9 +365,9 @@ public class PensionLoginService(AppDbContext db, IMemoryCache cache, IConfigura
             db.Customers.Add(customer);
             await db.SaveChangesAsync();
             customer.CustomerCode = Numbering.Code("CUS", customer.Id);
-            notify.Notify(user.Id, "Welcome to Smart Insurance",
+            notify.Notify(user.Id, "Welcome to Smart Pension",
                 $"Your account was opened from pension record {record.PensionId}. Customer number: {customer.CustomerCode}. Your identity is already verified.",
-                "স্মার্ট ইন্স্যুরেন্সে স্বাগতম",
+                "স্মার্ট পেনশনে স্বাগতম",
                 $"পেনশন রেকর্ড {record.PensionId} থেকে আপনার অ্যাকাউন্ট খোলা হয়েছে। গ্রাহক নম্বর: {customer.CustomerCode}। আপনার পরিচয় যাচাই সম্পন্ন।",
                 "success", "/app/profile");
             audit.Log("Customer.Registered", nameof(Customer), customer.Id.ToString(), $"{customer.CustomerCode} from pensioner registry {record.PensionId}", user.Id, user.Email);

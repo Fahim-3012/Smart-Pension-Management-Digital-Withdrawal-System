@@ -5,7 +5,7 @@ namespace SmartInsurance.Api.Services;
 public record GuideTopic(string Key, string Roles, string[] Words, string En, string Bn, string? Link = null, string? LinkEn = null, string? LinkBn = null);
 
 /// <summary>
-/// How-to guide for every page and feature of Smart Insurance, per role. The rule-based assistant answers from it directly;
+/// How-to guide for every page and feature of Smart Pension, per role. The rule-based assistant answers from it directly;
 /// the AI gets the topics for the user's role as its knowledge of the app.
 /// </summary>
 public static class AppGuide

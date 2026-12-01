@@ -31,7 +31,7 @@ public class PdfService
             {
                 row.RelativeItem().Column(inner =>
                 {
-                    inner.Item().Text("Smart Insurance Management System").FontSize(16).Bold().FontColor(Primary);
+                    inner.Item().Text("Smart Pension Management System").FontSize(16).Bold().FontColor(Primary);
                     inner.Item().Text(title).FontSize(12).SemiBold();
                     inner.Item().Text(subtitle).FontSize(9).FontColor(Colors.Grey.Darken1);
                 });
@@ -131,7 +131,7 @@ public class PdfService
                     t.Cell().Element(BodyCell).Text(x.Status.ToString());
                 }
             });
-            col.Item().PaddingTop(10).Text("This document is system generated and valid without a signature. Verify it with the policy number at any Smart Insurance office.")
+            col.Item().PaddingTop(10).Text("This document is system generated and valid without a signature. Verify it with the policy number at any Smart Pension office.")
                 .FontSize(8).Italic().FontColor(Colors.Grey.Darken1);
         });
     }
@@ -143,7 +143,7 @@ public class PdfService
                 ("Policy", $"{x.PolicyNumber} – {x.PlanName}"), ("Instalment", x.InstallmentNumber.ToString(Inv)),
                 ("Due date", Date(x.DueDate)), ("Premium", Money(x.Amount)), ("Late fee", Money(x.LateFee)),
                 ("Total due", Money(x.AmountDue)), ("Status", x.Status.ToString()));
-            col.Item().PaddingTop(8).Text("Pay online from the Premiums page (bKash, Nagad, Rocket, card) or at any Smart Insurance office. " +
+            col.Item().PaddingTop(8).Text("Pay online from the Premiums page (bKash, Nagad, Rocket, card) or at any Smart Pension office. " +
                 "A late fee applies after the due date, and the policy lapses if a premium stays unpaid beyond the grace period.")
                 .FontSize(8.5f).FontColor(Colors.Grey.Darken2);
         });

@@ -83,7 +83,7 @@ public class NotificationService(AppDbContext db, EmailService email, SettingsSe
         {
             var u = users.FirstOrDefault(x => x.Id == userId);
             if (u?.Email == null) continue;
-            try { await email.SendAsync(u.Email, title, $"Dear {u.FullName},\n\n{message}\n\nSmart Insurance"); }
+            try { await email.SendAsync(u.Email, title, $"Dear {u.FullName},\n\n{message}\n\nSmart Pension"); }
             catch (Exception ex) { logger.LogWarning(ex, "Notification email to {UserId} failed", userId); }
         }
     }
@@ -227,7 +227,7 @@ public class EmailSettings
     public string User { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
     public string From { get; set; } = "no-reply@smartinsurance.local";
-    public string FromName { get; set; } = "Smart Insurance";
+    public string FromName { get; set; } = "Smart Pension";
     /// <summary>Base URL of the frontend, used in verification and password-reset links.</summary>
     public string FrontendUrl { get; set; } = "http://localhost:5173";
 }

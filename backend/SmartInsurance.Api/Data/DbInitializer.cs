@@ -353,7 +353,7 @@ public static class DbInitializer
 
         db.Notifications.Add(new Notification
         {
-            UserId = customerUser.Id, Title = "Welcome to Smart Insurance", TitleBn = "স্মার্ট ইন্স্যুরেন্সে স্বাগতম",
+            UserId = customerUser.Id, Title = "Welcome to Smart Pension", TitleBn = "স্মার্ট পেনশনে স্বাগতম",
             Message = "This is a demo account with an active health policy, a pending life application and a claim under review.",
             MessageBn = "এটি একটি ডেমো অ্যাকাউন্ট: একটি সক্রিয় স্বাস্থ্য পলিসি, একটি অপেক্ষমাণ জীবন বিমা আবেদন ও একটি দাবি আছে।",
             Type = "info", Link = "/app/dashboard"

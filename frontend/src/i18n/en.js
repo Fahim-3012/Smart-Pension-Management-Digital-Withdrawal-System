@@ -1,7 +1,7 @@
 const en = {
-  "app.name": "Smart Insurance",
-  "app.fullName": "Smart Insurance Management System",
-  "app.tagline": "Insurance, simplified",
+  "app.name": "Smart Pension",
+  "app.fullName": "Smart Pension Management System",
+  "app.tagline": "Pension, simplified",
 
   // Common
   "common.save": "Save", "common.saving": "Saving…", "common.cancel": "Cancel", "common.close": "Close",
@@ -239,7 +239,7 @@ const en = {
   "notif.allRead": "All notifications marked as read.", "notif.deleted": "Notification deleted.",
 
   // Assistant
-  "ai.title": "Smart Insurance AI assistant", "ai.sub": "Ask anything — insurance, banking or how to use this app — in Bangla or English.",
+  "ai.title": "Smart Pension AI assistant", "ai.sub": "Ask anything — insurance, banking or how to use this app — in Bangla or English.",
   "ai.placeholder": "Type your question…", "ai.send": "Send", "ai.open": "Ask assistant",
   "ai.engineGemini": "Answered by {name} AI. It never sees your NID or account numbers. Check exact bank rates and fees with your bank.",
   "ai.engineScope": "Ask anything: insurance, banking or this app.",

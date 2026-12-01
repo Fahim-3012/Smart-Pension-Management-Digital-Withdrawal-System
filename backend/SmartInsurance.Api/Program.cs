@@ -118,7 +118,7 @@ builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Smart Insurance Management System API", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Smart Pension Management System API", Version = "v1" });
     var scheme = new OpenApiSecurityScheme
     {
         Name = "Authorization", Type = SecuritySchemeType.Http, Scheme = "bearer", BearerFormat = "JWT",

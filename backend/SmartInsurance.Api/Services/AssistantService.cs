@@ -168,7 +168,7 @@ public class AssistantService(AppDbContext db, SettingsService settings, IChatAi
     };
 
     private static string SystemPrompt(bool bn, string role, string context, string plans) => $"""
-        You are the assistant inside "Smart Insurance Management System", an insurance app in Bangladesh.
+        You are the assistant inside "Smart Pension Management System", an insurance app in Bangladesh.
         The person you are talking to is {RoleName(role)}.
 
         SCOPE: Answer whatever the user asks, as a knowledgeable and friendly general assistant. You are especially expert in:

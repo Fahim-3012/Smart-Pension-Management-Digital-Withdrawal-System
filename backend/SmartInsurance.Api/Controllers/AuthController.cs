@@ -90,9 +90,9 @@ public class AuthController : ApiControllerBase
         await _db.SaveChangesAsync();
         customer.CustomerCode = Numbering.Code("CUS", customer.Id);
 
-        _notify.Notify(user.Id, "Welcome to Smart Insurance",
+        _notify.Notify(user.Id, "Welcome to Smart Pension",
             $"Your customer number is {customer.CustomerCode}. Next: verify your email and identity, then browse insurance plans.",
-            "স্মার্ট ইন্স্যুরেন্সে স্বাগতম",
+            "স্মার্ট পেনশনে স্বাগতম",
             $"আপনার গ্রাহক নম্বর {customer.CustomerCode}। এরপর ইমেইল ও পরিচয় যাচাই করুন, তারপর বিমা পরিকল্পনা দেখুন।",
             "success", "/app/dashboard");
         _audit.Log("Customer.Registered", nameof(Customer), customer.Id.ToString(), customer.CustomerCode, user.Id, email);
@@ -245,7 +245,7 @@ public class AuthController : ApiControllerBase
         {
             var token = await _users.GeneratePasswordResetTokenAsync(user);
             var link = $"{_email.Settings.FrontendUrl.TrimEnd('/')}/reset-password?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(token)}";
-            await _email.SendAsync(user.Email!, "Reset your Smart Insurance password",
+            await _email.SendAsync(user.Email!, "Reset your Smart Pension password",
                 $"Dear {user.FullName},\n\nUse this link to set a new password (valid for a limited time):\n{link}\n\nIf you did not ask for this, ignore this email.");
             _audit.Log("Auth.PasswordResetRequested", "User", user.Id, null, user.Id, user.Email);
             await _db.SaveChangesAsync();
@@ -311,8 +311,8 @@ public class AuthController : ApiControllerBase
         var link = $"{_email.Settings.FrontendUrl.TrimEnd('/')}/verify-email?userId={Uri.EscapeDataString(user.Id)}&token={Uri.EscapeDataString(token)}";
         try
         {
-            await _email.SendAsync(user.Email!, "Verify your Smart Insurance email",
-                $"Dear {user.FullName},\n\nPlease confirm your email address by opening this link:\n{link}\n\nThank you,\nSmart Insurance");
+            await _email.SendAsync(user.Email!, "Verify your Smart Pension email",
+                $"Dear {user.FullName},\n\nPlease confirm your email address by opening this link:\n{link}\n\nThank you,\nSmart Pension");
         }
         catch (Exception)
         {

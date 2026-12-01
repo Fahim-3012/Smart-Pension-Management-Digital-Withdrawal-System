@@ -611,8 +611,8 @@ public class AdminAccountsController : ApiControllerBase
             throw new AppException("Only a super admin can reset a super admin's password.", 403);
         var token = await _users.GeneratePasswordResetTokenAsync(user);
         var link = $"{_email.Settings.FrontendUrl.TrimEnd('/')}/reset-password?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(token)}";
-        await _email.SendAsync(user.Email!, "Reset your Smart Insurance password",
-            $"Dear {user.FullName},\n\nAn administrator sent you a link to set a new password:\n{link}\n\nSmart Insurance");
+        await _email.SendAsync(user.Email!, "Reset your Smart Pension password",
+            $"Dear {user.FullName},\n\nAn administrator sent you a link to set a new password:\n{link}\n\nSmart Pension");
         _audit.Log("Auth.PasswordResetSentByAdmin", "User", userId, user.Email);
         await _db.SaveChangesAsync();
         return Ok(new MessageResponse($"A password reset link was sent to {user.Email}."));

@@ -68,8 +68,8 @@ public class CustomerAccountService(AppDbContext db, UserManager<ApplicationUser
         db.Customers.Add(customer);
         await db.SaveChangesAsync();
         customer.CustomerCode = Numbering.Code("CUS", customer.Id);
-        notify.Notify(user.Id, "Welcome to Smart Insurance", $"Your customer number is {customer.CustomerCode}. Please verify your identity to get started.",
-            "স্মার্ট ইন্স্যুরেন্সে স্বাগতম", $"আপনার গ্রাহক নম্বর {customer.CustomerCode}। শুরু করতে পরিচয় যাচাই করুন।", "success", "/app/dashboard");
+        notify.Notify(user.Id, "Welcome to Smart Pension", $"Your customer number is {customer.CustomerCode}. Please verify your identity to get started.",
+            "স্মার্ট পেনশনে স্বাগতম", $"আপনার গ্রাহক নম্বর {customer.CustomerCode}। শুরু করতে পরিচয় যাচাই করুন।", "success", "/app/dashboard");
         audit.Log("Customer.CreatedByStaff", nameof(Customer), customer.Id.ToString(), $"{customer.CustomerCode} agent {agentId?.ToString() ?? "-"}");
         await db.SaveChangesAsync();
         await tx.CommitAsync();
@@ -78,8 +78,8 @@ public class CustomerAccountService(AppDbContext db, UserManager<ApplicationUser
         var link = $"{email.Settings.FrontendUrl.TrimEnd('/')}/reset-password?email={Uri.EscapeDataString(emailAddress)}&token={Uri.EscapeDataString(token)}&welcome=1";
         try
         {
-            await email.SendAsync(emailAddress, "Your Smart Insurance account",
-                $"Dear {user.FullName},\n\nAn account was created for you (customer number {customer.CustomerCode}).\nSet your password here:\n{link}\n\nSmart Insurance");
+            await email.SendAsync(emailAddress, "Your Smart Pension account",
+                $"Dear {user.FullName},\n\nAn account was created for you (customer number {customer.CustomerCode}).\nSet your password here:\n{link}\n\nSmart Pension");
         }
         catch (Exception) { /* the customer can still use "Forgot password" */ }
         return customer;
